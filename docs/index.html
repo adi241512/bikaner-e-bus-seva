@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bikaner E-Bus Seva | Route Finder</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">B</span>
+      <span>
+        <strong>Bikaner E-Bus Seva</strong>
+        <small>ROUTE INFORMATION SYSTEM</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#route-finder">Find a Route</a>
+      <a href="#routes">All Routes</a>
+      <a href="#analytics">Analytics</a>
+  
+      <button id="authOpenBtn" class="login-nav-btn">
+          Login / Sign Up
+      </button>
+  </nav>
+    <span class="demo-badge">Student Prototype</span>
+  </header>
+
+  <main>
+    
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">SMARTER CITY TRAVEL</span>
+        <h1>Explore Bikaner.<br><span>One route at a time.</span></h1>
+        <p>
+          Discover available e-bus routes, explore stops and find
+          a route that connects your starting point to your destination.
+        </p>
+        <a class="primary-button" href="#route-finder">Find your route <span>→</span></a>
+        <p class="disclaimer">Route information prototype · No live tracking or timings</p>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of a city bus">
+        <div class="sun"></div>
+        <div class="skyline">
+          <div class="building building-one"></div>
+          <div class="building building-two"></div>
+          <div class="building building-three"></div>
+        </div>
+        <div class="road"><span></span></div>
+        <div class="bus">
+          <div class="bus-destination">BIKANER E-BUS</div>
+          <div class="bus-windows"><i></i><i></i><i></i></div>
+          <div class="bus-front"></div>
+          <div class="wheel wheel-one"></div>
+          <div class="wheel wheel-two"></div>
+        </div>
+        <div class="floating-label">Connecting local stops</div>
+      </div>
+    </section>
+
+    <section class="stats" id="analytics">
+      <article class="stat-card">
+        <span class="stat-icon">↗</span>
+        <div><small>Route directions</small><strong id="routeCount">—</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">●</span>
+        <div><small>Unique stops</small><strong id="stopCount">—</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">⇄</span>
+        <div><small>Route numbers</small><strong id="routeNumberCount">—</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">◎</span>
+        <div><small>Data source</small><strong class="source-value">Route list</strong></div>
+      </article>
+    </section>
+
+    <section class="content-section" id="route-finder">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PLAN YOUR JOURNEY</span>
+          <h2>Find a bus route</h2>
+          <p>Choose your starting stop and destination to explore matching routes.</p>
+        </div>
+        <span class="section-tag">ROUTE FINDER</span>
+      </div>
+
+      <div class="search-panel">
+        
+<label for="fromStop">STARTING STOP
+    <input
+      id="fromStop"
+      type="text"
+      list="availableStops"
+      placeholder="Type a starting stop..."
+      autocomplete="off"
+    >
+  </label>
+  
+  <button id="swapStops" class="swap-button" type="button"
+    title="Swap stops">⇄</button>
+  
+  <label for="toStop">DESTINATION
+    <input
+      id="toStop"
+      type="text"
+      list="availableStops"
+      placeholder="Type your destination..."
+      autocomplete="off"
+    >
+  </label>
+  
+  <datalist id="availableStops"></datalist>
+    </select>
+        </label>
+
+        <button id="searchButton" class="primary-button" type="button">Search routes →</button>
+      </div>
+
+      <p id="searchMessage" class="search-message" aria-live="polite"></p>
+      <div id="searchResults" class="results-grid"></div>
+    </section>
+
+    <section class="content-section" id="routes">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE THE NETWORK</span>
+          <h2>Available routes</h2>
+          <p>Browse the route directions recorded from the app screenshots.</p>
+        </div>
+        <span class="section-tag">VERIFIED SCREENSHOTS</span>
+      </div>
+
+      <div id="routeGrid" class="route-grid"></div>
+    </section>
+
+    <section class="about-panel">
+      <div>
+        <span class="eyebrow">ABOUT THIS PROJECT</span>
+        <h2>Making route information easier to explore.</h2>
+        <p>
+          This student-developed website organizes available Bikaner E-Bus
+          Seva route information into a searchable interface. It uses route
+          and stop information collected from app screenshots.
+        </p>
+      </div>
+      <div class="about-features">
+        <div><span>✓</span><p><strong>Simple route search</strong><small>Search using available stops.</small></p></div>
+        <div><span>✓</span><p><strong>Clear stop sequences</strong><small>Follow the stops in route order.</small></p></div>
+        <div><span>✓</span><p><strong>Useful statistics</strong><small>Explore the collected route data.</small></p></div>
+      </div>
+    </section>
+    <section class="map-section" id="network-map">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE BIKANER</span>
+            <h2>Bus Network Map</h2>
+            <p>Explore the city and review available route information.</p>
+          </div>
+          <span class="map-status">Interactive map</span>
+        </div>
+      
+        <div class="map-card">
+          <div class="map-card-header">
+            <div>
+              <strong>Bikaner, Rajasthan</strong>
+              <p>Map view for route exploration</p>
+            </div>
+            <span class="map-pin-icon">⌖</span>
+          </div>
+      
+          <div id="networkMap" role="application"
+               aria-label="Interactive map centered on Bikaner"></div>
+               <a
+  href="https://katchapp.in/bikaner_city_bus/live_gps/map"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="live-fleet-button"
+>
+  <span class="live-dot"></span>
+  View Live Bus Fleet ↗
+</a>
+
+      
+          <div class="map-disclaimer">
+            <div class="map-route-tools">
+                <label for="mapRouteSelect">Explore a bus route</label>
+                <select id="mapRouteSelect">
+                    <option value="">Choose a route</option>
+                </select>
+            
+              
+<div id="mapRouteInfo" aria-live="polite">
+    Select a route to see its stops.
+</div>
+
+<div id="routeTravelStats" class="route-travel-stats" aria-live="polite">
+    Select a route to calculate its distance and estimated driving time.
+</div>
+
+                
+            </div>
+            <span>ⓘ</span>
+            <p>
+              Route stop locations and bus timings are not yet verified.
+              This map is for geographic exploration, not live bus tracking.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+  </main>
+
+  <footer>
+    <span>Bikaner E-Bus Seva · Student Project Prototype</span>
+    <span>Independent educational project · Not an official service website</span>
+  </footer>
+
+<!-- Authentication Modal -->
+<div id="authModal" class="auth-modal" hidden>
+  <div class="auth-box">
+      <button type="button" id="authCloseBtn" class="auth-close">&times;</button>
+
+      <h2 id="authTitle">Welcome to Bikaner E-Bus Seva</h2>
+      <p id="authSubtitle">Sign in to access your account</p>
+
+      <button type="button" id="googleLoginBtn" class="google-login-btn">
+          Continue with Google
+      </button>
+
+      <div class="auth-divider">OR</div>
+
+      <form id="authForm">
+          <input
+              type="text"
+              id="authName"
+              placeholder="Your full name"
+              autocomplete="name"
+              hidden
+          >
+
+          <input
+              type="email"
+              id="authEmail"
+              placeholder="Email address"
+              autocomplete="email"
+              required
+          >
+
+          <input
+              type="password"
+              id="authPassword"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+          >
+
+          <button type="submit" id="authSubmitBtn">
+              Login
+          </button>
+      </form>
+
+      <button type="button" id="forgotPasswordBtn">
+          Forgot Password?
+      </button>
+
+      <p id="authSwitchText">
+        <span id="authSwitchLabel">Don't have an account?</span>
+        <button type="button" id="authSwitchBtn">Sign Up</button>
+    </p>
+      <p id="authMessage" role="status"></p>
+  </div>
+</div>
+
+ <script src="route_data/routes.js"></script>
+<script src="route_data/stop_coordinates.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

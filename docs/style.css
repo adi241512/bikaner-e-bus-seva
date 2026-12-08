@@ -1460,3 +1460,13 @@
       overflow-wrap: anywhere;
   }
 }
+/* Force Login / Sign Up button to blue */
+#authOpenBtn.login-nav-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+#authOpenBtn.login-nav-btn:hover {
+  background: #174ea6 !important;
+}
